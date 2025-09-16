@@ -1,0 +1,27 @@
+#大致介绍:
+直接运行就好，评审的分数1-4，confident为1-5
+1分：强烈拒绝
+2分：拒绝
+3分：接受
+4分：强烈接受
+
+
+
+#使用方法:
+
+export ZHIPU_API_KEY="xxxxxxxxxxxxxxxxxxxxx"
+export DEEPSEEK_API_KEY="xxxxxxxxxxxxxxxxxxx"
+python llm_review.py --input_file tt
+
+#备注:
+请自行申请API_KEY
+ZHIPU_API_KEY：https://www.bigmodel.cn
+DEEPSEEK_API_KEY：https://platform.deepseek.com/usage
+DK需要付费，智谱是免费的（不保证后续会不会持续免费）
+--input_file 为自己要评审的论文的文件夹
+
+
+AI评审时少数时候返回的结果可能格式不对，这时就会导致提取评审失败
+
+#代码里的参数可以修改，但是尽量不要修改，API调用模型的模式比较脆弱，目前的参数是经过测试比较稳定的参数
+#如果随意更改可能会出现超出MAX_TOKEN，或者是接口突然不按照格式return等各种问题
